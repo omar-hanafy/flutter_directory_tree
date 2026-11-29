@@ -1,9 +1,9 @@
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 // Imported only so documentation references resolve.
 import 'package:flutter_directory_tree/src/menu/directory_tree_context_menu.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 
 /// Builds the items of the context menu that a [DirectoryTreeContextMenu]
 /// opens for a row.

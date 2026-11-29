@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Opens [showDirectoryTreePicker] in every mode, single and multiple, and
 /// shows what it returned.

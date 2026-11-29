@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree/io.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Browses the local file system with a [FileSystemTreeLoader]: the root
 /// folder is read one level deep, and every other folder loads its

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Live theming: guide lines, row extent, indent width, compact folders,
 /// top-level rows, right-to-left text, folder colors, and a custom

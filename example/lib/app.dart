@@ -1,11 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree_example/demos/checkboxes_demo.dart';
 import 'package:flutter_directory_tree_example/demos/explorer_demo.dart';
 import 'package:flutter_directory_tree_example/demos/file_system_demo.dart';
 import 'package:flutter_directory_tree_example/demos/large_tree_demo.dart';
 import 'package:flutter_directory_tree_example/demos/picker_demo.dart';
 import 'package:flutter_directory_tree_example/demos/theming_demo.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart'
+    show buildTreeHost;
+import 'package:material_ui/material_ui.dart';
 
 /// The showcase app: one page per demo, light and dark Material 3 themes,
 /// and a theme-mode toggle.
@@ -40,6 +42,7 @@ class _ExampleAppState extends State<ExampleApp> {
       theme: ThemeData(colorSchemeSeed: _seed),
       darkTheme: ThemeData(colorSchemeSeed: _seed, brightness: Brightness.dark),
       themeMode: _themeMode,
+      builder: buildTreeHost,
       home: HomePage(themeMode: _themeMode, onCycleThemeMode: _cycleThemeMode),
     );
   }

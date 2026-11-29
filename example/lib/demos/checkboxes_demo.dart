@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tri-state checkboxes ([DirectoryTreeCheckboxMode.checks]) with live
 /// lists of [DirectoryTreeController.checkedLeaves] and

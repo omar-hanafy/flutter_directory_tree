@@ -1,5 +1,5 @@
 import 'package:fdt_bench_harness/jit.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A naive implementation of every operation on plain lists of paths, used

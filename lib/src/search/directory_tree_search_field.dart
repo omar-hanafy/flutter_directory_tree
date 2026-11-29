@@ -3,9 +3,9 @@ import 'dart:async';
 // Imported only so documentation references resolve.
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/search/labeled_icon_button.dart';
 
 /// A text field that edits the search query of a [DirectoryTreeController].

@@ -2,7 +2,7 @@
 library;
 
 import 'package:fdt_bench_harness/harness.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 
 /// Creates the v1 subject.

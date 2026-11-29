@@ -1,7 +1,7 @@
 import 'package:directory_tree/directory_tree.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_directory_tree/src/rendering/directory_tree_indent_guides.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/theme/directory_tree_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 

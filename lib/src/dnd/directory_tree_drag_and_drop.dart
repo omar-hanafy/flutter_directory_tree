@@ -4,12 +4,12 @@ import 'dart:math' as math;
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 import 'package:flutter_directory_tree/src/dnd/directory_tree_drop_details.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/theme/directory_tree_theme.dart';
 import 'package:flutter_directory_tree/src/widgets/directory_tree_row_details.dart';
 

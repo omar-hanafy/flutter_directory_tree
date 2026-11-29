@@ -147,6 +147,12 @@ jobs:
         working-directory: example
         run: flutter test
 
+      - name: Build example debug APK
+        working-directory: example
+        run: |
+          flutter config --jdk-dir="$JAVA_HOME_17_X64"
+          flutter build apk --debug --no-pub
+
       # Every package under benchmark/ is analyzed, and the fast correctness
       # and complexity tests in its test/ folder run. Timing runs live outside
       # test/ and never run in CI.
@@ -195,16 +201,33 @@ jobs:
       - name: Flutter version
         run: flutter --version
 
-      # Proves the lower bounds in pubspec.yaml still compile and pass.
+      # Pub downgrades only the current package, so run it in both directories.
       - name: Resolve lowest supported dependencies
-        run: flutter pub downgrade
+        run: flutter pub downgrade --no-example
+
+      - name: Resolve lowest supported example dependencies
+        working-directory: example
+        run: |
+          flutter pub downgrade
+          # Generate Flutter's platform files using the downgraded lockfile.
+          flutter pub get --enforce-lockfile
 
       # Infos are fatal on stable only: other SDKs report different infos.
       - name: Analyze
-        run: flutter analyze --no-fatal-infos
+        run: flutter analyze --no-pub --no-fatal-infos
 
       - name: Test
-        run: flutter test
+        run: flutter test --no-pub
+
+      - name: Test example
+        working-directory: example
+        run: flutter test --no-pub
+
+      - name: Build example debug APK
+        working-directory: example
+        run: |
+          flutter config --jdk-dir="$JAVA_HOME_17_X64"
+          flutter build apk --debug --no-pub
 
   # Desktop file systems and keyboards differ from Linux: the dart:io loader
   # meets real drive letters, backslashes, and case-insensitive names here.

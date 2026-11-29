@@ -119,7 +119,8 @@ jobs:
         run: |
           set -euo pipefail
           tag="$RELEASE_TAG"
-          args=("$tag" --verify-tag --generate-notes --target "$GITHUB_SHA")
+          changelog="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CHANGELOG.md"
+          args=("$tag" --verify-tag --target "$GITHUB_SHA" --notes "See the [changelog]($changelog) for this release.")
           if [[ "${GITHUB_REF_NAME}" == 'dev' ]]; then
             args+=(--prerelease)
           fi

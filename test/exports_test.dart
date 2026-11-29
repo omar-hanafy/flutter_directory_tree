@@ -1,7 +1,9 @@
-// The Flutter libraries apps import next to this package. Referencing every
-// exported name below with all of them in scope makes any name clash an
-// "ambiguous import" compile error.
+// A 2.x app can import both SDK libraries alongside the public tree API.
+// Keep their names unqualified so any collision below fails to compile.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+// Check the SDK ThemeExtension and ThemeData used by existing apps.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
@@ -106,6 +108,16 @@ void main() {
   test('re-exports the directory_tree core', () {
     final tree = DirectoryTree.fromPaths(['/repo/lib/main.dart']);
     expect(tree.fileCount, 1);
+  });
+
+  test('accepts the Flutter SDK Material theme and its extensions', () {
+    const extension = DirectoryTreeThemeData(indentWidth: 12);
+    final theme = ThemeData(extensions: const [extension]);
+    expect(theme.extension<DirectoryTreeThemeData>(), same(extension));
+    expect(
+      DirectoryTreeThemeData.fallback(theme).selectedColor,
+      theme.colorScheme.secondaryContainer,
+    );
   });
 
   test('the controller works through the barrel', () {

@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/app.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart' as sdk;
 import 'package:flutter_directory_tree_example/widgets/name_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'test_utils.dart';
 
@@ -62,18 +63,39 @@ void main() {
       });
     }
 
-    testWidgets('the theme toggle cycles system, light, and dark', (
+    testWidgets('the theme toggle updates the tree and the explorer divider', (
       tester,
     ) async {
       await pumpApp(tester);
-      Brightness brightness() =>
-          Theme.of(tester.element(find.byType(HomePage))).brightness;
+      void expectTheme(Brightness brightness) {
+        final theme = Theme.of(tester.element(find.byType(HomePage)));
+        expect(theme.brightness, brightness);
+        final row = tester.element(find.byType(DirectoryTreeRow<int>).first);
+        expect(
+          DirectoryTreeTheme.of(row).guideColor,
+          theme.colorScheme.outlineVariant,
+        );
+        final divider = find.bySemanticsLabel(
+          'Drag to resize left and right panels.',
+        );
+        final bar = tester.widget<AnimatedContainer>(
+          find.descendant(
+            of: divider,
+            matching: find.byType(AnimatedContainer),
+          ),
+        );
+        expect(
+          (bar.decoration! as BoxDecoration).color,
+          theme.colorScheme.outlineVariant,
+        );
+      }
+
       await tester.tap(find.byTooltip('Theme: system'));
       await tester.pumpAndSettle();
-      expect(brightness(), Brightness.light);
+      expectTheme(Brightness.light);
       await tester.tap(find.byTooltip('Theme: light'));
       await tester.pumpAndSettle();
-      expect(brightness(), Brightness.dark);
+      expectTheme(Brightness.dark);
       expect(find.byTooltip('Theme: dark'), findsOneWidget);
     });
 
@@ -193,7 +215,7 @@ void main() {
         matching: find.byType(DirectoryTreeRow<int>),
       );
       await tester.tap(
-        find.descendant(of: row, matching: find.byType(Checkbox)),
+        find.descendant(of: row, matching: find.byType(sdk.Checkbox)),
       );
       await tester.pumpAndSettle();
       expect(find.text('Checked leaves (1)'), findsOneWidget);
@@ -224,7 +246,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('100,000 rows'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField), 'module_07/file_042');
+      await tester.enterText(find.byType(sdk.TextField), 'module_07/file_042');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       // The root, 20 packages, their module_07, and one file in each.
@@ -282,7 +304,7 @@ void main() {
       await openDemo(tester, 'Picker');
       await tester.tap(find.text('Pick a file'));
       await tester.pumpAndSettle();
-      final dialog = find.byType(AlertDialog);
+      final dialog = find.byType(sdk.AlertDialog);
       expect(dialog, findsOneWidget);
       // README.md is below the fold of the dialog; the search finds it.
       await searchInDialog(tester, 'README');
@@ -290,7 +312,7 @@ void main() {
         tester,
         find.descendant(of: dialog, matching: find.text('README.md')),
       );
-      await tester.tap(find.widgetWithText(FilledButton, 'Open'));
+      await tester.tap(find.widgetWithText(sdk.FilledButton, 'Open'));
       await tester.pumpAndSettle();
       expect(find.text('file  $sampleRoot/README.md'), findsOneWidget);
     });
@@ -302,7 +324,7 @@ void main() {
       await openDemo(tester, 'Picker');
       await tester.tap(find.text('Pick files'));
       await tester.pumpAndSettle();
-      final dialog = find.byType(AlertDialog);
+      final dialog = find.byType(sdk.AlertDialog);
       // Checks survive a search, so the second file can be found by name.
       for (final (query, name) in [
         ('pubspec', 'pubspec.yaml'),
@@ -314,7 +336,7 @@ void main() {
           find.descendant(of: dialog, matching: find.text(name)),
         );
       }
-      await tester.tap(find.widgetWithText(FilledButton, 'Choose'));
+      await tester.tap(find.widgetWithText(sdk.FilledButton, 'Choose'));
       await tester.pumpAndSettle();
       final tree = sampleProjectTree();
       final expected = [

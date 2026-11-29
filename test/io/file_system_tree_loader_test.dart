@@ -3,10 +3,12 @@ library;
 
 import 'dart:io';
 
-// The Flutter libraries apps import next to this package. With all of them
-// and the main library in scope, a name clash with what io.dart exports is
-// an "ambiguous import" compile error.
+// Keep the two SDK libraries unqualified alongside the public IO and main
+// barrels to catch import collisions in existing 2.x applications.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
+// Check the SDK Material names that an IO consumer has in scope.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';

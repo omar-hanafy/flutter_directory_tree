@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_viewport.dart';
@@ -14,6 +13,7 @@ import 'package:flutter_directory_tree/src/menu/directory_tree_context_menu.dart
 import 'package:flutter_directory_tree/src/menu/directory_tree_menu_details.dart';
 // Imported only so documentation references resolve.
 import 'package:flutter_directory_tree/src/panel/directory_tree_panel.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/search/directory_tree_search_field.dart';
 import 'package:flutter_directory_tree/src/theme/directory_tree_theme.dart';
 import 'package:flutter_directory_tree/src/widgets/directory_tree_row.dart';
