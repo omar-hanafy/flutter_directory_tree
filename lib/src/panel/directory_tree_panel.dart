@@ -1,10 +1,10 @@
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 import 'package:flutter_directory_tree/src/dnd/directory_tree_drag_and_drop.dart';
 import 'package:flutter_directory_tree/src/menu/directory_tree_menu_details.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/search/directory_tree_search_field.dart';
 import 'package:flutter_directory_tree/src/search/directory_tree_toolbar.dart';
 import 'package:flutter_directory_tree/src/view/directory_tree_view.dart';

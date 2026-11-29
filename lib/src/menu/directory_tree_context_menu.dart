@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_viewport.dart';
 import 'package:flutter_directory_tree/src/keyboard/tree_intents.dart';
 import 'package:flutter_directory_tree/src/menu/directory_tree_menu_details.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/widgets/sliver_directory_tree.dart';
 import 'package:flutter_directory_tree/src/widgets/tree_sliver_registry.dart';
 

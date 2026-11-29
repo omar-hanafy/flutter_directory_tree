@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
 import 'package:flutter_directory_tree_example/data/tree_edits.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart' as sdk;
 import 'package:flutter_directory_tree_example/widgets/name_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:resizable_splitter/resizable_splitter.dart';
 
 /// An IDE-style explorer: a [DirectoryTreePanel] with multi-selection, a
@@ -174,12 +175,12 @@ class _ExplorerDemoState extends State<ExplorerDemo> {
   ) {
     final nodes = details.nodes;
     return [
-      MenuItemButton(
+      sdk.MenuItemButton(
         leadingIcon: const Icon(Icons.note_add_outlined),
         onPressed: () => unawaited(_newFile(details.row.node)),
         child: const Text('New file'),
       ),
-      MenuItemButton(
+      sdk.MenuItemButton(
         leadingIcon: const Icon(Icons.drive_file_rename_outline),
         onPressed: nodes.length == 1
             ? () => unawaited(_rename(nodes.single))
@@ -187,7 +188,7 @@ class _ExplorerDemoState extends State<ExplorerDemo> {
         child: const Text('Rename'),
       ),
       const Divider(height: 1),
-      MenuItemButton(
+      sdk.MenuItemButton(
         leadingIcon: const Icon(Icons.delete_outline),
         onPressed: () => _delete(nodes),
         child: Text(

@@ -1,14 +1,8 @@
-# analysis_options.yaml - the example app.
-# The package's strict rule set without the rules that only make sense for a
-# published library (public API docs, pubspec URL checks).
-
-include: package:flutter_lints/flutter.yaml
+# The example is an application. Keep the package's import, async and widget
+# checks while allowing its demo classes to omit library-level documentation.
+include: ../analysis_options.yaml
 
 analyzer:
-  language:
-    strict-casts: true
-    strict-inference: true
-    strict-raw-types: true
   exclude:
     - build/**
     - .dart_tool/**
@@ -18,51 +12,9 @@ analyzer:
     - macos/**
     - web/**
     - windows/**
-  errors:
-    always_use_package_imports: error
-    avoid_relative_lib_imports: error
-    depend_on_referenced_packages: error
-    implementation_imports: error
-    directives_ordering: warning
-    unawaited_futures: warning
 
 linter:
   rules:
-    # async and resource safety
-    unawaited_futures: true
-    discarded_futures: true
-    avoid_slow_async_io: true
-    cancel_subscriptions: true
-    close_sinks: true
-    # correctness
-    avoid_type_to_string: true
-    test_types_in_equals: true
-    throw_in_finally: true
-    only_throw_errors: true
-    unnecessary_statements: true
-    no_self_assignments: true
-    no_literal_bool_comparisons: true
-    avoid_dynamic_calls: true
-    avoid_catches_without_on_clauses: true
-    # imports
-    always_use_package_imports: true
-    directives_ordering: true
-    combinators_ordering: true
-    # style
-    prefer_single_quotes: true
-    unnecessary_parenthesis: true
-    avoid_multiple_declarations_per_line: true
-    avoid_bool_literals_in_conditional_expressions: true
-    matching_super_parameters: true
-    use_string_buffers: true
-    use_enums: true
-    prefer_const_constructors: true
-    prefer_final_locals: true
-    prefer_final_in_for_each: true
-    unnecessary_lambdas: true
-    cascade_invocations: true
-    sort_pub_dependencies: true
-    document_ignores: true
-    avoid_positional_boolean_parameters: true
-    use_setters_to_change_properties: true
-    avoid_print: true
+    public_member_api_docs: false
+    comment_references: false
+    prefer_asserts_with_message: false

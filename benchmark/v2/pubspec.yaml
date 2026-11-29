@@ -1,6 +1,6 @@
 name: fdt_bench_v2
 description: >-
-  Benchmarks the flutter_directory_tree 2.0.0 code in this repository as a
+  Benchmarks the checked-out flutter_directory_tree 2.x package as a
   macOS app (AOT, profile mode) and as a widget test (JIT).
 publish_to: none
 version: 2.0.0

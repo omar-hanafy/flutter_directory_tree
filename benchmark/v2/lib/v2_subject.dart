@@ -1,4 +1,4 @@
-/// The flutter_directory_tree 2.0.0 benchmark subject.
+/// The flutter_directory_tree 2.x benchmark subject.
 library;
 
 import 'package:fdt_bench_harness/harness.dart';
@@ -12,10 +12,10 @@ BenchSubject createV2Subject(Workload workload) => V2Subject(workload);
 /// versions show the same rows in the benchmark viewport.
 const double benchRowExtent = 28;
 
-/// Measures the flutter_directory_tree 2.0.0 code in this repository through
+/// Measures the checked-out flutter_directory_tree package through
 /// its public API, the way an application calls it.
 ///
-/// | operation | 2.0.0 calls |
+/// | operation | 2.x calls |
 /// |---|---|
 /// | `build` | `DirectoryTree<Never>.build(entries)`, then `DirectoryTreeController<Never>(tree:, expansion: ExpansionState.withExpanded([rootId]))`: only the top folder expanded, nothing selected. |
 /// | `expand_all` | `controller.expandAll()`, from `collapseAll()` and `expand(rootId)`. |
@@ -164,10 +164,10 @@ class V2Subject extends BenchSubject {
     }
   }
 
-  /// The 2.0.0 tree view an application would use, with every row counted
+  /// The tree view an application would use, with every row counted
   /// by a [RowBuildProbe].
   ///
-  /// The probe wraps the default row inside the row builder. 2.0.0 caches
+  /// The probe wraps the default row inside the row builder. The view caches
   /// row widgets per id, so a remounted row may not call the builder again,
   /// but its probe still builds.
   @override

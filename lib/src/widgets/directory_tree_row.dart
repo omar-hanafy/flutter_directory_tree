@@ -1,7 +1,7 @@
 // Imported only so documentation references resolve.
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_directory_tree/src/rendering/directory_tree_indent_guides.dart';
 import 'package:flutter_directory_tree/src/rendering/directory_tree_label.dart';
 import 'package:flutter_directory_tree/src/theme/directory_tree_theme.dart';

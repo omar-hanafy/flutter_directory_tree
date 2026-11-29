@@ -1,11 +1,11 @@
 import 'package:directory_tree/directory_tree.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/src/controller/directory_loading.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_viewport.dart';
 import 'package:flutter_directory_tree/src/keyboard/directory_tree_keyboard.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_directory_tree/src/widgets/directory_tree_row_details.dart';
 import 'package:flutter_test/flutter_test.dart';
 

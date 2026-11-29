@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The row height every test host uses, so positions are easy to compute.

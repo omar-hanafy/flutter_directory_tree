@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.0.1
+
+### Fixed
+- The example's Explorer divider now follows the app's color scheme when
+  switching between light and dark themes. The example shows how to host
+  the tree and picker in a standalone `material_ui` app.
+- Updated the example's Android runner to Gradle 9 and AGP 9 so the
+  showcase can build on supported Flutter SDKs.
+
 ## 2.0.0
 
 Breaking: a ground-up rewrite on directory_tree 2.0.0. Code written for 1.x

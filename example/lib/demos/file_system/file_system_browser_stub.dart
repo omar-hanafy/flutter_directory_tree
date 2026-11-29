@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// The file system browser on platforms without `dart:io` (the web): a
 /// message instead of a tree.

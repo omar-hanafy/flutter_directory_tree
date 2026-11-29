@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 
 /// An [IconButton] whose [label] is both its semantics label and its
 /// tooltip; the buttons of the search field and the toolbar use it.

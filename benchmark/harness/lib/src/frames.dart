@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart';
+// Both benchmark subjects run under the SDK MaterialApp required by the
+// published 1.x widgets. Its theme is part of the comparison.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 

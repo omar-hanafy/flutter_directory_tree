@@ -1,14 +1,17 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/app.dart';
 import 'package:flutter_directory_tree_example/data/sample_project.dart';
 import 'package:flutter_directory_tree_example/demos/file_system/file_system_browser_io.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart' as sdk;
 import 'package:flutter_directory_tree_example/widgets/name_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Runs on a desktop device: `flutter test integration_test -d macos`.
 void main() {
@@ -77,6 +80,16 @@ void main() {
     await click(tester, row('README.md'));
     expect(find.text('Selection (1)'), findsOneWidget);
     expect(find.text('$sampleRoot/README.md'), findsOneWidget);
+    expect(
+      find.semantics
+          .byLabel('README.md')
+          .evaluate()
+          .single
+          .getSemanticsData()
+          .flagsCollection
+          .isSelected,
+      Tristate.isTrue,
+    );
 
     // Home goes to the first row, Down to android, Right opens it, Down
     // moves into it.
@@ -101,7 +114,7 @@ void main() {
     await startApp(tester);
     await click(tester, row('README.md'));
     await pressFind(tester);
-    await tester.enterText(find.byType(TextField), 'main.dart');
+    await tester.enterText(find.byType(sdk.TextField), 'main.dart');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
     expect(row('README.md'), findsNothing);
@@ -126,7 +139,7 @@ void main() {
     await gesture.up();
     await gesture.removePointer();
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(MenuItemButton, 'Rename'));
+    await tester.tap(find.widgetWithText(sdk.MenuItemButton, 'Rename'));
     await tester.pumpAndSettle();
     expect(find.byKey(nameFieldKey), findsOneWidget);
     await tester.enterText(find.byKey(nameFieldKey), 'HISTORY.md');
@@ -141,11 +154,11 @@ void main() {
     await openDemo(tester, 'Picker');
     await tester.tap(find.text('Pick a file'));
     await tester.pumpAndSettle();
-    final dialog = find.byType(AlertDialog);
+    final dialog = find.byType(sdk.AlertDialog);
     expect(dialog, findsOneWidget);
 
     await tester.enterText(
-      find.descendant(of: dialog, matching: find.byType(TextField)),
+      find.descendant(of: dialog, matching: find.byType(sdk.TextField)),
       'README',
     );
     await tester.pump(const Duration(milliseconds: 300));
@@ -163,7 +176,7 @@ void main() {
     await tester.tap(find.text('Pick folders'));
     await tester.pumpAndSettle();
     await press(tester, LogicalKeyboardKey.escape);
-    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(sdk.AlertDialog), findsNothing);
     expect(find.text('cancelled'), findsOneWidget);
   });
 

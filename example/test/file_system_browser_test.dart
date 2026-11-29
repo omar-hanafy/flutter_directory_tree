@@ -3,9 +3,11 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree_example/demos/file_system/file_system_browser_io.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart'
+    show buildTreeHost;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lets real file system work finish and pumps until [finder] finds
 /// something, or fails after about five seconds.
@@ -45,6 +47,7 @@ void main() {
   Future<void> pumpBrowser(WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
+        builder: buildTreeHost,
         home: Scaffold(body: FileSystemBrowser(rootPath: root.path)),
       ),
     );
@@ -92,6 +95,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        builder: buildTreeHost,
         home: Scaffold(
           body: FileSystemBrowser(rootPath: '${root.path}/does_not_exist'),
         ),

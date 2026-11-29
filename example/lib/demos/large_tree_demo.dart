@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
 import 'package:flutter_directory_tree_example/data/large_tree.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A generated tree of 100,000 nodes with search, expand all, collapse
 /// all, and timings of the controller commands.

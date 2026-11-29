@@ -14,9 +14,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_directory_tree/flutter_directory_tree.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The first line of every 1.x block in the guide.

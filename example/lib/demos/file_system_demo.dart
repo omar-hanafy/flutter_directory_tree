@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 // The browser needs dart:io. The web build gets a stub instead, so that
 // `flutter build web` never compiles package:flutter_directory_tree/io.dart.
 import 'package:flutter_directory_tree_example/demos/file_system/file_system_browser_stub.dart'

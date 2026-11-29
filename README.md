@@ -615,8 +615,8 @@ dialog, for a page or a dialog of your own.
 Every size, color, text style, icon, and animation setting is a field of
 `DirectoryTreeThemeData`, and every field is optional. The defaults come
 from the app's Material 3 `ColorScheme`, `TextTheme`, and `VisualDensity`.
-Register app-wide values as a theme extension, so they animate when the app
-theme changes:
+In an app that imports `package:flutter/material.dart`, register app-wide
+values as a theme extension so they animate when the app theme changes:
 
 ```dart
 final app = MaterialApp(
@@ -649,6 +649,15 @@ final view = DirectoryTreeTheme(
   child: DirectoryTreeView(controller: controller),
 );
 ```
+
+Apps using standalone `package:material_ui` can host the 2.x tree with
+`MaterialUiCompatibilityBridge(child: child!)` in `MaterialApp.builder`.
+Placing the bridge above the navigator gives both the tree and its picker
+dialogs the SDK Material theme and localizations. The bridge copies colors,
+text styles, and density. Set tree-specific values with `DirectoryTreeTheme`
+below the bridge. For a tree context menu, use the Flutter SDK's
+`MenuItemButton` so the item can find the tree's SDK `MenuAnchor`.
+The [example app](example/lib/app.dart) uses this setup.
 
 `DirectoryTreeTheme.of(context)` resolves the theme in that order: the
 Material defaults, then the extension, then the nearest
@@ -855,6 +864,11 @@ activate them. A folder that is loading or failed to load says so, and a
 failed one offers an action that retries the load. The web has no custom
 or expand actions, so there the arrow stays a button of its own (Expand,
 Collapse, or Refresh), and rows activate with Enter or a double-click.
+
+On Flutter 3.50.1 web, the browser accessibility tree reports a partially
+checked folder as unchecked. The Flutter semantics node carries the mixed
+state, which the web engine maps to `aria-checked="false"`.
+[Flutter web checkbox implementation](https://github.com/flutter/flutter/blob/ae9b586f34a8443573f82ef57c3bf914a908cbf7/engine/src/flutter/lib/web_ui/lib/src/engine/semantics/checkable.dart#L103-L109)
 
 While the tree's own focus node has the keyboard focus, the focused row is
 the focused semantics node, so screen readers follow the arrow keys; a text

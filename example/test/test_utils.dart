@@ -1,7 +1,8 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree_example/app.dart';
+import 'package:flutter_directory_tree_example/tree_material.dart' as sdk;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Pumps the showcase app in a desktop-sized window (wide enough for the
 /// navigation rail) and resets the window when the test ends.
@@ -40,8 +41,8 @@ Finder rowLabel(String label) => find.text(label);
 Future<void> searchInDialog(WidgetTester tester, String query) async {
   await tester.enterText(
     find.descendant(
-      of: find.byType(AlertDialog),
-      matching: find.byType(TextField),
+      of: find.byType(sdk.AlertDialog),
+      matching: find.byType(sdk.TextField),
     ),
     query,
   );

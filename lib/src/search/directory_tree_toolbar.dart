@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_directory_tree/src/controller/directory_tree_controller.dart';
+import 'package:flutter_directory_tree/src/sdk_material.dart';
 // Imported only so documentation references resolve.
 import 'package:flutter_directory_tree/src/search/directory_tree_search_field.dart';
 import 'package:flutter_directory_tree/src/search/labeled_icon_button.dart';
